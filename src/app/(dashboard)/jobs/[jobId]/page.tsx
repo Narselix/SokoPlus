@@ -2,14 +2,15 @@
 
 import { jobs } from "@/lib/placeholder-data";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { use } from "react";
 
-export default function JobDetailPage({ params }: { params: { jobId: string } }) {
-  const job = jobs.find(p => p.id.toString() === params.jobId);
+export default function JobDetailPage({ params }: { params: Promise<{ jobId: string }> }) {
+  const { jobId } = use(params);
+  const job = jobs.find(p => p.id.toString() === jobId);
 
   if (!job) {
     notFound();

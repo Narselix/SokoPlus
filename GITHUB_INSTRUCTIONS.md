@@ -9,10 +9,10 @@ L'IA de Soko+ a besoin d'une clé pour fonctionner en ligne.
 3. Copiez la clé générée (gardez-la précieusement).
 
 ## Étape 2 : Envoyer les corrections sur GitHub
-Tapez ces commandes dans votre terminal VS Code pour mettre à jour votre dépôt existant :
+Tapez ces commandes dans votre terminal VS Code pour mettre à jour votre dépôt :
 ```bash
 git add .
-git commit -m "🚀 Correction icônes et préparation Vercel"
+git commit -m "🚀 Correction Next.js 15 params et icônes"
 git push origin main
 ```
 

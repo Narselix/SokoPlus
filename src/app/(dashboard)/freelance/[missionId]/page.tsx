@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase, DollarSign, User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { use } from "react";
 
-export default function MissionDetailPage({ params }: { params: { missionId: string } }) {
-  const mission = freelanceMissions.find(p => p.id.toString() === params.missionId);
+export default function MissionDetailPage({ params }: { params: Promise<{ missionId: string }> }) {
+  const { missionId } = use(params);
+  const mission = freelanceMissions.find(p => p.id.toString() === missionId);
 
   if (!mission) {
     notFound();
