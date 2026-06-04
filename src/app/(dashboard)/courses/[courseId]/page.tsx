@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState, use } from "react";
@@ -15,7 +14,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Clock, RadioButton, Loader2 } from "lucide-react";
+import { CheckCircle, Clock, Circle, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export default function CourseDetailPage({ params }: { params: Promise<{ courseId: string }> }) {
@@ -59,7 +58,6 @@ export default function CourseDetailPage({ params }: { params: Promise<{ courseI
   }
   
   const modules = course.modules || [];
-  const totalLessons = modules.reduce((acc: number, mod: any) => acc + (mod.lessons?.length || 0), 0);
   const progress = course.progress || 0;
 
   return (
@@ -90,7 +88,7 @@ export default function CourseDetailPage({ params }: { params: Promise<{ courseI
                                                 {lesson.completed ? (
                                                     <CheckCircle className="h-5 w-5 text-primary"/>
                                                 ) : (
-                                                    <RadioButton className="h-5 w-5 text-muted-foreground"/>
+                                                    <Circle className="h-5 w-5 text-muted-foreground"/>
                                                 )}
                                                 <span className="flex-1">{lesson.title}</span>
                                             </div>
