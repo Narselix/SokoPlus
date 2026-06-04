@@ -15,12 +15,12 @@ Puisque vous avez déjà une version sur GitHub, utilisez ces commandes pour éc
 
 ## Étape 2 : Hébergement sur Firebase (App Hosting)
 1. Allez sur la [Console Firebase](https://console.firebase.google.com/).
-2. Sélectionnez votre projet : **studio-466280383-fc285**.
+2. Sélectionnez votre projet.
 3. Dans le menu de gauche, allez dans **Build** > **App Hosting**.
 4. Cliquez sur **Démarrer**.
-5. Connectez votre compte GitHub et sélectionnez votre dépôt.
-6. Suivez les étapes par défaut. Firebase détectera automatiquement Next.js.
-7. **Important** : Votre projet doit être au forfait **Blaze** (paiement à l'usage) pour utiliser App Hosting.
+5. **IMPORTANT** : Votre projet doit être au forfait **Blaze** (paiement à l'usage). Cliquez sur "Changer le forfait" si nécessaire. Google offre des quotas gratuits généreux.
+6. Connectez votre compte GitHub et sélectionnez votre dépôt.
+7. Suivez les étapes par défaut. Firebase détectera automatiquement Next.js.
 
 ## Étape 3 : Configuration de l'IA (Genkit/Gemini)
 Pour que les recommandations IA fonctionnent en ligne :
