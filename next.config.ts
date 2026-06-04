@@ -8,7 +8,13 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  serverExternalPackages: ['genkit', '@genkit-ai/google-genai', '@opentelemetry/sdk-node'],
+  serverExternalPackages: [
+    'genkit', 
+    '@genkit-ai/google-genai', 
+    '@opentelemetry/sdk-node',
+    '@opentelemetry/exporter-jaeger',
+    'wav'
+  ],
   images: {
     remotePatterns: [
       {
