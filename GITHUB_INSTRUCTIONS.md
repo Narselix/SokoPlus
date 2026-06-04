@@ -8,12 +8,12 @@ L'IA de Soko+ a besoin d'une clé pour fonctionner en ligne.
 2. Cliquez sur **"Create API key"**.
 3. Copiez la clé générée (gardez-la précieusement).
 
-## Étape 2 : Envoyer le code sur GitHub
-Tapez ces commandes dans votre terminal VS Code :
+## Étape 2 : Envoyer les corrections sur GitHub
+Tapez ces commandes dans votre terminal VS Code pour mettre à jour votre dépôt existant :
 ```bash
 git add .
-git commit -m "🚀 Préparation finale pour Vercel"
-git push origin main --force
+git commit -m "🚀 Correction icônes et préparation Vercel"
+git push origin main
 ```
 
 ## Étape 3 : Lancer le déploiement sur Vercel
