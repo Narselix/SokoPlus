@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +10,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useFirestore, useUser } from "@/firebase";
 import { collection, addDoc, onSnapshot, query, where, serverTimestamp, doc, getDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
-import { Receipt, Search, CreditCard, Wallet, Printer, CheckCircle2, Loader2 } from "lucide-react";
+import { Receipt, Search, CreditCard, Wallet, Printer, CheckCircle2, Loader2, Trash2 } from "lucide-react";
+import { errorEmitter } from "@/firebase/error-emitter";
+import { FirestorePermissionError } from "@/firebase/errors";
 
 export default function SchoolAccountingPage() {
   const { userProfile, user } = useUser();
@@ -24,25 +26,31 @@ export default function SchoolAccountingPage() {
   const [selectedFee, setSelectedFee] = useState<string>("");
   const [amount, setAmount] = useState("");
   const [method, setMethod] = useState("Cash");
+  
+  // States for fee config
+  const [newFeeName, setNewFeeName] = useState("");
+  const [newFeeAmount, setNewFeeAmount] = useState("");
+  const [addingFee, setAddingFee] = useState(false);
+
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [lastPayment, setLastPayment] = useState<any>(null);
 
   useEffect(() => {
-    if (!firestore || !userProfile?.schoolId) return;
+    if (!firestore || !userProfile?.schoolId) {
+      if (!loading && !userProfile?.schoolId) setLoading(false);
+      return;
+    }
 
-    // Fetch school info
     getDoc(doc(firestore, "schools", userProfile.schoolId)).then(snap => {
       if (snap.exists()) setSchoolData(snap.data());
     });
 
-    // Fetch students
     const qStudents = query(collection(firestore, "students"), where("schoolId", "==", userProfile.schoolId));
     const unsubStudents = onSnapshot(qStudents, (snap) => {
       setStudents(snap.docs.map(doc => ({ id: doc.id, ...doc.data() })));
     });
 
-    // Fetch fees config
     const qFees = query(collection(firestore, "feeConfigs"), where("schoolId", "==", userProfile.schoolId));
     const unsubFees = onSnapshot(qFees, (snap) => {
       setFees(snap.docs.map(doc => ({ id: doc.id, ...doc.data() })));
@@ -50,44 +58,87 @@ export default function SchoolAccountingPage() {
     });
 
     return () => { unsubStudents(); unsubFees(); };
-  }, [firestore, userProfile]);
+  }, [firestore, userProfile, loading]);
 
   const handlePayment = async () => {
     if (!firestore || !user || !userProfile?.schoolId || !selectedStudent || !amount) return;
 
     setSubmitting(true);
-    try {
-      const year = new Date().getFullYear();
-      const receiptNum = `REC-SOKO-${year}-${Math.floor(Math.random() * 900000 + 100000)}`;
-      
-      const paymentData = {
-        schoolId: userProfile.schoolId,
-        studentId: selectedStudent,
-        feeId: selectedFee,
-        amount: parseFloat(amount),
-        method,
-        receiptNumber: receiptNum,
-        comptableId: user.uid,
-        date: serverTimestamp(),
-      };
+    const year = new Date().getFullYear();
+    const receiptNum = `REC-SOKO-${year}-${Math.floor(Math.random() * 900000 + 100000)}`;
+    
+    const paymentData = {
+      schoolId: userProfile.schoolId,
+      studentId: selectedStudent,
+      feeId: selectedFee,
+      amount: parseFloat(amount),
+      method,
+      receiptNumber: receiptNum,
+      comptableId: user.uid,
+      date: serverTimestamp(),
+    };
 
-      const docRef = await addDoc(collection(firestore, "payments"), paymentData);
-      
-      setLastPayment({ id: docRef.id, ...paymentData });
-      toast({ title: "Paiement enregistré", description: `Reçu ${receiptNum} généré.` });
-      setAmount("");
-    } catch (error) {
-      toast({ variant: "destructive", title: "Erreur", description: "Impossible d'enregistrer le paiement." });
-    } finally {
-      setSubmitting(false);
-    }
+    addDoc(collection(firestore, "payments"), paymentData)
+      .then((docRef) => {
+        setLastPayment({ id: docRef.id, ...paymentData });
+        toast({ title: "Paiement enregistré", description: `Reçu ${receiptNum} généré.` });
+        setAmount("");
+        setSubmitting(false);
+      })
+      .catch(async (error) => {
+        const permissionError = new FirestorePermissionError({
+          path: "payments",
+          operation: 'create',
+          requestResourceData: paymentData,
+        });
+        errorEmitter.emit('permission-error', permissionError);
+        setSubmitting(false);
+      });
+  };
+
+  const handleAddFee = async () => {
+    if (!firestore || !userProfile?.schoolId || !newFeeName || !newFeeAmount) return;
+
+    setAddingFee(true);
+    const feeData = {
+      schoolId: userProfile.schoolId,
+      name: newFeeName,
+      amount: parseFloat(newFeeAmount),
+    };
+
+    addDoc(collection(firestore, "feeConfigs"), feeData)
+      .then(() => {
+        toast({ title: "Frais configuré", description: "Le nouveau type de frais est disponible." });
+        setNewFeeName("");
+        setNewFeeAmount("");
+        setAddingFee(false);
+      })
+      .catch(async (error) => {
+        const permissionError = new FirestorePermissionError({
+          path: "feeConfigs",
+          operation: 'create',
+          requestResourceData: feeData,
+        });
+        errorEmitter.emit('permission-error', permissionError);
+        setAddingFee(false);
+      });
   };
 
   const printReceipt = () => {
     window.print();
   };
 
-  if (loading) return <div className="flex h-96 items-center justify-center"><Loader2 className="animate-spin" /></div>;
+  if (loading) return <div className="flex h-96 items-center justify-center"><Loader2 className="animate-spin text-primary" /></div>;
+
+  if (!userProfile?.schoolId) {
+    return (
+      <div className="flex flex-col items-center justify-center h-96 text-center space-y-4">
+        <CreditCard className="h-16 w-16 text-muted-foreground" />
+        <h2 className="text-xl font-bold">Établissement non identifié</h2>
+        <p className="text-muted-foreground max-w-md">Vous devez être rattaché à une école pour accéder à la comptabilité. Contactez le Super Admin Soko+.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
@@ -117,7 +168,11 @@ export default function SchoolAccountingPage() {
                   <SelectValue placeholder="Choisir un élève" />
                 </SelectTrigger>
                 <SelectContent>
-                  {students.map(s => <SelectItem key={s.id} value={s.id}>{s.matricule} - {s.name} {s.firstName}</SelectItem>)}
+                  {students.length > 0 ? (
+                    students.map(s => <SelectItem key={s.id} value={s.id}>{s.matricule} - {s.name} {s.firstName}</SelectItem>)
+                  ) : (
+                    <div className="p-2 text-center text-sm text-muted-foreground">Aucun élève inscrit</div>
+                  )}
                 </SelectContent>
               </Select>
             </div>
@@ -164,18 +219,33 @@ export default function SchoolAccountingPage() {
           <CardContent className="space-y-4">
              <div className="space-y-2">
                 <Label>Nom du frais</Label>
-                <Input placeholder="Ex: Minerval 1er Trimestre" />
+                <Input placeholder="Ex: Minerval 1er Trimestre" value={newFeeName} onChange={e => setNewFeeName(e.target.value)} />
              </div>
              <div className="space-y-2">
                 <Label>Montant Fixé ({schoolData?.currency})</Label>
-                <Input type="number" placeholder="100" />
+                <Input type="number" placeholder="100" value={newFeeAmount} onChange={e => setNewFeeAmount(e.target.value)} />
              </div>
-             <Button variant="outline" className="w-full">Ajouter type de frais</Button>
+             <Button variant="outline" className="w-full" onClick={handleAddFee} disabled={addingFee || !newFeeName || !newFeeAmount}>
+                {addingFee && <Loader2 className="animate-spin mr-2 h-4 w-4" />}
+                Ajouter type de frais
+             </Button>
+             
+             <div className="mt-6 pt-4 border-t space-y-2">
+                <p className="text-sm font-semibold">Frais configurés :</p>
+                <div className="space-y-1">
+                   {fees.length === 0 && <p className="text-xs text-muted-foreground italic">Aucun frais configuré.</p>}
+                   {fees.map(f => (
+                     <div key={f.id} className="flex justify-between text-sm p-2 bg-muted rounded">
+                        <span>{f.name}</span>
+                        <span className="font-bold">{f.amount} {schoolData?.currency}</span>
+                     </div>
+                   ))}
+                </div>
+             </div>
           </CardContent>
         </Card>
       </div>
 
-      {/* RENDERED RECEIPT FOR PRINTING */}
       {lastPayment && (
         <div className="print-only p-8 border-2 border-dashed border-gray-300 rounded-lg max-w-2xl mx-auto bg-white text-black">
           <div className="flex justify-between items-start border-b pb-4 mb-4">

@@ -79,6 +79,17 @@
         "comptableId": { "type": "string" }
       }
     },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Tracks a student enrollment in a specific course",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "progress": { "type": "number" },
+        "enrolledAt": { "type": "string", "format": "date-time" }
+      }
+    },
     "Product": {
       "title": "Product",
       "description": "A product listed on the local market",
@@ -153,6 +164,7 @@
     "/housing/{housingId}": { "schema": { "$ref": "#/entities/HousingListing" }, "description": "Real estate listings" },
     "/articles/{articleId}": { "schema": { "$ref": "#/entities/Article" }, "description": "Well-being articles" },
     "/courses/{courseId}": { "schema": { "$ref": "#/entities/Course" }, "description": "Educational courses" },
+    "/enrollments/{enrollmentId}": { "schema": { "$ref": "#/entities/Enrollment" }, "description": "Student course tracking" },
     "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles" }
   }
 }

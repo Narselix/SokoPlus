@@ -8,12 +8,14 @@ import { Badge } from "@/components/ui/badge";
 import { PlusCircle, BookOpen, Clock, Users, Loader2, Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useFirestore, useUser } from "@/firebase";
-import { collection, query, where, onSnapshot, orderBy } from "firebase/firestore";
+import { collection, query, where, onSnapshot, orderBy, deleteDoc, doc } from "firebase/firestore";
 import Image from "next/image";
+import { useToast } from "@/hooks/use-toast";
 
 export default function AdminCoursesPage() {
   const { user, userProfile } = useUser();
   const firestore = useFirestore();
+  const { toast } = useToast();
   const [courses, setCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -41,6 +43,17 @@ export default function AdminCoursesPage() {
 
     return () => unsubscribe();
   }, [firestore, user]);
+
+  const handleDeleteCourse = async (courseId: string) => {
+    if (!firestore || !confirm("Êtes-vous sûr de vouloir supprimer ce cours ?")) return;
+
+    try {
+      await deleteDoc(doc(firestore, "courses", courseId));
+      toast({ title: "Cours supprimé" });
+    } catch (error) {
+      toast({ variant: "destructive", title: "Erreur lors de la suppression" });
+    }
+  };
 
   return (
     <div className="space-y-8">
@@ -82,15 +95,14 @@ export default function AdminCoursesPage() {
                 <div className="flex items-center gap-2">
                     <Clock className="h-4 w-4" /> {course.duration || 'Durée non spécifiée'}
                 </div>
-                 <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4" /> 0 Apprenants
-                </div>
               </CardContent>
               <CardFooter className="border-t bg-muted/50 p-4 flex gap-2">
-                 <Button variant="outline" size="sm" className="flex-1">
-                    <Pencil className="mr-2 h-4 w-4" /> Modifier
+                 <Button variant="outline" size="sm" className="flex-1" asChild>
+                    <Link href={`/courses/${course.id}`}>
+                        <Pencil className="mr-2 h-4 w-4" /> Voir
+                    </Link>
                  </Button>
-                 <Button variant="outline" size="sm" className="flex-1 text-destructive hover:text-destructive">
+                 <Button variant="outline" size="sm" className="flex-1 text-destructive hover:text-destructive" onClick={() => handleDeleteCourse(course.id)}>
                     <Trash2 className="mr-2 h-4 w-4" /> Supprimer
                  </Button>
               </CardFooter>

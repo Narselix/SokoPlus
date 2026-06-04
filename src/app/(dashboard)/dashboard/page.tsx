@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -9,7 +10,8 @@ import {
   TrendingUp, 
   Users, 
   Wallet,
-  ArrowUpRight
+  ArrowUpRight,
+  AlertCircle
 } from "lucide-react";
 import Link from "next/link";
 import { useUser } from "@/firebase";
@@ -23,7 +25,7 @@ export default function DashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight font-headline">Bonjour, {userProfile?.name?.split(' ')[0]} !</h1>
+          <h1 className="text-3xl font-bold tracking-tight font-headline">Bonjour, {userProfile?.name?.split(' ')[0] || 'Utilisateur'} !</h1>
           <p className="text-muted-foreground">Bienvenue sur votre espace Soko+. Voici un aperçu de l'écosystème aujourd'hui.</p>
         </div>
         <div className="flex gap-2">
@@ -32,6 +34,13 @@ export default function DashboardPage() {
             </Badge>
         </div>
       </div>
+
+      {!userProfile?.schoolId && (userProfile?.role === "Student" || userProfile?.role === "Teacher") && (
+          <div className="p-4 bg-orange-100 border border-orange-200 rounded-lg flex items-center gap-3 text-orange-800">
+              <AlertCircle className="h-5 w-5 shrink-0" />
+              <p className="text-sm">Votre profil n'est pas encore rattaché à une école partenaire. Certaines fonctionnalités scolaires peuvent être limitées.</p>
+          </div>
+      )}
 
       {/* ECOSYSTEM OVERVIEW */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -111,7 +120,7 @@ export default function DashboardPage() {
             <div className="mt-6">
                 <h4 className="text-sm font-semibold mb-3">Activités Récentes</h4>
                 <div className="space-y-3">
-                    <p className="text-sm text-muted-foreground italic border-l-2 pl-3 py-1">Bienvenue sur la version améliorée de Soko+. Vos activités récentes apparaîtront ici.</p>
+                    <p className="text-sm text-muted-foreground italic border-l-2 pl-3 py-1">Bienvenue sur Soko+. Vos activités et notifications apparaîtront ici.</p>
                 </div>
             </div>
           </CardContent>
@@ -147,7 +156,7 @@ export default function DashboardPage() {
 function StatCard({ title, value, description, icon, href, color }: any) {
     return (
         <Link href={href}>
-            <Card className="hover:shadow-md transition-shadow group overflow-hidden relative">
+            <Card className="hover:shadow-md transition-shadow group overflow-hidden relative h-full">
                 <div className={`absolute top-0 left-0 w-1 h-full ${color}`} />
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">{title}</CardTitle>
