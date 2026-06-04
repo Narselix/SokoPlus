@@ -1,40 +1,39 @@
-# Instructions pour le dépôt GitHub
+# 🚀 Guide de Déploiement Soko+ (V2 ERP)
 
-Comme vous avez déjà une autre version de ce projet sur GitHub, voici les étapes pour mettre à jour votre dépôt avec cette nouvelle version améliorée (Module Éducation ERP Complet).
+Votre application est maintenant prête pour la production. Suivez ces étapes pour la mettre en ligne.
 
-## Option 1 : Écraser l'ancienne version (Recommandé)
-Utilisez cette option si vous voulez que cette version soit la version principale et officielle.
+## Étape 1 : Envoyer le code sur GitHub
+Puisque vous avez déjà une version sur GitHub, utilisez ces commandes pour écraser l'ancien code par cette version professionnelle :
 
-1. Ouvrez votre terminal dans le dossier du projet.
-2. Initialisez git (si ce n'est pas déjà fait) :
-   ```bash
-   git init
-   ```
-3. Ajoutez tous les fichiers :
+1. Ouvrez votre terminal.
+2. Tapez ces commandes une par une :
    ```bash
    git add .
-   ```
-4. Créez votre commit :
-   ```bash
-   git commit -m "Upgrade: Soko+ Infrastructure Numérique avec Module ERP Scolaire Complet"
-   ```
-5. Liez votre dossier local à GitHub (remplacez l'URL par la vôtre) :
-   ```bash
-   git remote add origin <URL_DE_VOTRE_DEPOT_GITHUB>
-   ```
-   *Note: Si git dit que 'origin' existe déjà, tapez : `git remote set-url origin <URL_DE_VOTRE_DEPOT_GITHUB>`*
-6. Envoyez le code en écrasant l'ancienne version :
-   ```bash
-   git push -u origin main --force
+   git commit -m "🚀 Release V2: Infrastructure ERP Scolaire & Écosystème Numérique"
+   git push origin main --force
    ```
 
-## Option 2 : Créer une nouvelle branche (Plus prudent)
-Utilisez cette option si vous voulez garder l'ancienne version intacte et travailler sur celle-ci séparément.
+## Étape 2 : Hébergement sur Firebase (App Hosting)
+1. Allez sur la [Console Firebase](https://console.firebase.google.com/).
+2. Sélectionnez votre projet : **studio-466280383-fc285**.
+3. Dans le menu de gauche, allez dans **Build** > **App Hosting**.
+4. Cliquez sur **Démarrer**.
+5. Connectez votre compte GitHub et sélectionnez votre dépôt.
+6. Suivez les étapes par défaut. Firebase détectera automatiquement Next.js.
+7. **Important** : Votre projet doit être au forfait **Blaze** (paiement à l'usage) pour utiliser App Hosting.
 
-1. `git checkout -b version-2-erp`
-2. `git add .`
-3. `git commit -m "Ajout du module de gestion scolaire complet"`
-4. `git push -u origin version-2-erp`
+## Étape 3 : Configuration de l'IA (Genkit/Gemini)
+Pour que les recommandations IA fonctionnent en ligne :
+1. Dans la console Firebase, allez dans **App Hosting** > Votre application > **Settings** (Paramètres).
+2. Ajoutez une variable d'environnement :
+   - Clé : `GOOGLE_GENAI_API_KEY`
+   - Valeur : *Votre clé API Google AI* (récupérée sur [Google AI Studio](https://aistudio.google.com/)).
+
+## Étape 4 : Activation des services de données
+Assurez-vous que ces services sont activés dans votre console Firebase :
+- **Authentication** : Activez la méthode "Email/Mot de passe".
+- **Firestore Database** : Cliquez sur "Créer une base de données".
+- **Storage** : Cliquez sur "Démarrer" pour permettre l'envoi d'images (logos, cachets, produits).
 
 ---
-*Projet optimisé pour l'écosystème numérique du Kivu.*
+*Félicitations ! Soko+ est maintenant le pilier numérique de votre communauté.*
