@@ -1,7 +1,6 @@
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -13,6 +12,9 @@ const nextConfig: NextConfig = {
     '@genkit-ai/google-genai', 
     '@opentelemetry/sdk-node',
     '@opentelemetry/exporter-jaeger',
+    '@opentelemetry/api',
+    '@opentelemetry/resources',
+    '@opentelemetry/semantic-conventions',
     'wav'
   ],
   images: {
