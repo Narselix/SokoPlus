@@ -6,7 +6,7 @@ Puisque Firebase Blaze nécessite une carte bancaire physique, voici comment met
 L'IA de Soko+ a besoin d'une clé pour fonctionner en ligne.
 1. Allez sur [Google AI Studio](https://aistudio.google.com/app/apikey).
 2. Cliquez sur **"Create API key"**.
-3. Copiez la clé générée (gardez-la précieusement).
+3. Copiez la clé générée (elle commence par `AIza...`).
 
 ## Étape 2 : Envoyer les corrections sur GitHub
 Tapez ces commandes dans votre terminal VS Code pour mettre à jour votre dépôt :
@@ -19,12 +19,13 @@ git push origin main
 ## Étape 3 : Lancer le déploiement sur Vercel
 1. Allez sur votre tableau de bord [Vercel](https://vercel.com/dashboard).
 2. Cliquez sur **"Add New..."** > **"Project"**.
-3. Importez votre dépôt `Soko+`.
-4. **Configuration cruciale** :
+3. Connectez votre compte GitHub si ce n'est pas fait.
+4. Importez votre dépôt `Soko+`.
+5. **Configuration cruciale** :
    - Ouvrez la section **Environment Variables**.
    - **Key** : `GOOGLE_GENAI_API_KEY`
    - **Value** : *Collez la clé obtenue à l'étape 1*
-5. Cliquez sur **"Deploy"**.
+6. Cliquez sur **"Deploy"**.
 
 ## Pourquoi Vercel est gratuit ?
 Vercel est optimisé pour Next.js. Contrairement à Firebase qui demande une carte pour "activer" les services avancés, Vercel vous laisse déployer gratuitement tant que votre trafic reste raisonnable (projets personnels).
