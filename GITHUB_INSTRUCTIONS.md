@@ -1,6 +1,6 @@
 # 🚀 Guide de Mise en Ligne Soko+ (Vercel)
 
-Puisque Firebase Blaze nécessite une carte bancaire physique, voici comment mettre votre projet en ligne **GRATUITEMENT** sur Vercel.
+Puisque Firebase Blaze nécessite une carte bancaire physique, voici comment mettre votre projet en ligne **GRATUITEMENT** sur Vercel. **Aucune carte Visa n'est requise !**
 
 ## Étape 1 : Obtenir votre clé pour l'IA (Gratuit)
 L'IA de Soko+ a besoin d'une clé pour fonctionner en ligne.
@@ -12,26 +12,22 @@ L'IA de Soko+ a besoin d'une clé pour fonctionner en ligne.
 Tapez ces commandes dans votre terminal VS Code pour mettre à jour votre dépôt :
 ```bash
 git add .
-git commit -m "🚀 Correction Next.js 15 params et icônes"
+git commit -m "🚀 Correction finale build Vercel"
 git push origin main
 ```
 
 ## Étape 3 : Lancer le déploiement sur Vercel
 1. Allez sur votre tableau de bord [Vercel](https://vercel.com/dashboard).
 2. Cliquez sur **"Add New..."** > **"Project"**.
-3. Cliquez sur **"Continue with GitHub"** si votre compte n'est pas lié.
-4. Dans la liste, cherchez votre dépôt `Soko+` et cliquez sur **"Import"**.
-5. **Configuration cruciale** :
+3. Importez votre dépôt `Soko+`.
+4. **Configuration cruciale** :
    - Ouvrez la section **Environment Variables**.
    - **Key** : `GOOGLE_GENAI_API_KEY`
    - **Value** : *Collez la clé obtenue à l'étape 1*
-6. Cliquez sur **"Deploy"**.
+5. Cliquez sur **"Deploy"**.
 
-## Étape 4 : Configurer Firebase
-Une fois le site en ligne (ex: `soko-plus.vercel.app`) :
-1. Allez dans la [Console Firebase](https://console.firebase.google.com/).
-2. **Authentication** > **Settings** > **Authorized Domains**.
-3. Ajoutez l'URL de votre site Vercel. *C'est obligatoire pour que la connexion fonctionne.*
+## Pourquoi Vercel est gratuit ?
+Vercel est optimisé pour Next.js. Contrairement à Firebase qui demande une carte pour "activer" les services avancés, Vercel vous laisse déployer gratuitement tant que votre trafic reste raisonnable (projets personnels).
 
 ---
 *Félicitations ! Votre application est maintenant accessible par toute la communauté du Kivu.*

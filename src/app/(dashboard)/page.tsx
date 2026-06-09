@@ -1,7 +1,7 @@
-import { redirect } from 'next/navigation';
-
-export default function DashboardRedirectPage() {
-  // Cette page est intentionnellement vide pour éviter les conflits de manifest
-  // car la racine (/) est gérée par src/app/page.tsx
+/**
+ * Ce fichier est laissé vide pour éviter un conflit de route avec src/app/page.tsx
+ * lors du build sur Vercel. La racine (/) est gérée par le fichier principal.
+ */
+export default function EmptyDashboardPage() {
   return null;
 }
