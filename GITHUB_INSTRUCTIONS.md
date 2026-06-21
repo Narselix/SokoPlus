@@ -1,33 +1,33 @@
-# 🚀 Guide de Mise en Ligne Soko+ (Vercel)
+# 🚀 Guide de Déploiement Soko+ sur Vercel (Gratuit)
 
-Puisque Firebase Blaze nécessite une carte bancaire physique, voici comment mettre votre projet en ligne **GRATUITEMENT** sur Vercel. **Aucune carte Visa n'est requise !**
+Suivez ces étapes pour mettre votre projet en ligne sans carte bancaire.
 
 ## Étape 1 : Obtenir votre clé pour l'IA (Gratuit)
-L'IA de Soko+ a besoin d'une clé pour fonctionner en ligne.
 1. Allez sur [Google AI Studio](https://aistudio.google.com/app/apikey).
 2. Cliquez sur **"Create API key"**.
-3. Copiez la clé générée (elle commence par `AIza...`).
+3. Copiez la clé (elle commence par `AIza...`).
 
 ## Étape 2 : Envoyer les corrections sur GitHub
-Tapez ces commandes dans votre terminal VS Code pour mettre à jour votre dépôt avec les derniers correctifs de build :
+Ouvrez votre terminal et tapez exactement ceci :
 ```bash
 git add .
-git commit -m "🚀 Correction finale build Vercel"
+git commit -m "🚀 Fix build conflict and opentelemetry"
 git push origin main
 ```
 
-## Étape 3 : Lancer le déploiement sur Vercel
+## Étape 3 : Connecter GitHub à Vercel
 1. Allez sur [https://vercel.com/new](https://vercel.com/new).
-2. Connectez votre compte GitHub.
-3. Importez votre dépôt `Soko+`.
-4. **Configuration cruciale** :
-   - Ouvrez la section **Environment Variables**.
-   - **Key** : `GOOGLE_GENAI_API_KEY`
-   - **Value** : *Collez la clé obtenue à l'étape 1*
-5. Cliquez sur **"Deploy"**.
+2. Cliquez sur **"Continue with GitHub"**.
+3. Autorisez Vercel à accéder à vos dépôts.
+4. Sélectionnez votre projet **"Soko+"** et cliquez sur **"Import"**.
 
-## Pourquoi Vercel est gratuit ?
-Contrairement à Firebase qui demande une carte pour "activer" les services, Vercel vous laisse déployer gratuitement tant que votre trafic reste raisonnable. Votre base de données Firebase continuera de fonctionner sur son plan gratuit (Spark) sans problème !
+## Étape 4 : Configuration Cruciale
+Avant de cliquer sur "Deploy" dans Vercel :
+1. Ouvrez la section **Environment Variables**.
+2. **Key** : `GOOGLE_GENAI_API_KEY`
+3. **Value** : (Collez la clé obtenue à l'étape 1)
+4. Cliquez sur **"Add"**.
+5. Cliquez enfin sur **"Deploy"**.
 
 ---
-*Félicitations ! Votre application est maintenant accessible par toute la communauté du Kivu.*
+*Si vous voyez une erreur "Everything up-to-date" lors du git push, assurez-vous d'avoir bien enregistré les fichiers modifiés par l'IA avant de taper les commandes.*
