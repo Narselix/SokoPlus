@@ -1,7 +1,2 @@
-/**
- * Ce fichier est rendu inerte pour éviter le conflit de routes sur Vercel.
- * La racine / est gérée exclusivement par src/app/page.tsx.
- */
-export default function InactiveDashboardPage() {
-  return null;
-}
+// Ce fichier est intentionnellement laissé sans exports pour éviter un conflit de route racine (/) avec src/app/page.tsx.
+// Next.js ignorera ce fichier lors de la génération des routes.
