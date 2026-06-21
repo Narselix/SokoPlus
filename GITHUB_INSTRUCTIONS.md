@@ -17,15 +17,14 @@ git push origin main
 ```
 
 ## Étape 3 : Lancer le déploiement sur Vercel
-1. Allez sur votre tableau de bord [Vercel](https://vercel.com/dashboard).
-2. Cliquez sur **"Add New..."** > **"Project"**.
-3. Connectez votre compte GitHub et autorisez l'accès à vos dépôts.
-4. Importez votre dépôt `Soko+`.
-5. **Configuration cruciale** :
+1. Allez sur [https://vercel.com/new](https://vercel.com/new).
+2. Connectez votre compte GitHub.
+3. Importez votre dépôt `Soko+`.
+4. **Configuration cruciale** :
    - Ouvrez la section **Environment Variables**.
    - **Key** : `GOOGLE_GENAI_API_KEY`
    - **Value** : *Collez la clé obtenue à l'étape 1*
-6. Cliquez sur **"Deploy"**.
+5. Cliquez sur **"Deploy"**.
 
 ## Pourquoi Vercel est gratuit ?
 Contrairement à Firebase qui demande une carte pour "activer" les services, Vercel vous laisse déployer gratuitement tant que votre trafic reste raisonnable. Votre base de données Firebase continuera de fonctionner sur son plan gratuit (Spark) sans problème !
